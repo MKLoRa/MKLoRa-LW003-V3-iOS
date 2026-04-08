@@ -307,7 +307,7 @@ MKBVReportTimePointCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Scan Always On & Timing Report";
-    self.titleLabel.font = MKFont(15.f);
+    [self setNavTitleFont:MKFont(15.f)];
     [self.rightButton setImage:LOADICON(@"MKLoRaWAN-BV", @"MKBVScanTimingController", @"bv_slotSaveIcon.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
