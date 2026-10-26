@@ -1,0 +1,1 @@
+../Functions/BXPBeaconContentPage/Model/MKBVBXPBeaconContentModel.h
