@@ -1,1 +1,0 @@
-../Functions/BeaconContentPage/Model/MKBVBeaconContentModel.h
