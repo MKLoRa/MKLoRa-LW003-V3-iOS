@@ -17,6 +17,7 @@ let package = Package(
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
         .package(url: "git@120.27.8.241:MokoTest/MKIoTDM_iOS.git", from: "0.1.9"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.12"),
     ],
     targets: [
         .target(
@@ -33,6 +34,7 @@ let package = Package(
                 "MKBaseBleModule",
                 "MKBaseModuleLibrary",
                 "MKCustomUIModule",
+                "MKFilterPagesModule",
                 .product(name: "FMDB", package: "fmdb"),
                 .product(name: "NordicDFU", package: "ios-dfu-library"),
                 .product(name: "MKIotDMApp", package: "mkiotdm_ios"),
