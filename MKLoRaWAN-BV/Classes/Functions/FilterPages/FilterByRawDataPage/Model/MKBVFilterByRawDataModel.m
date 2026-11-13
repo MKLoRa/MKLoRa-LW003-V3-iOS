@@ -8,9 +8,28 @@
 
 #import "MKBVFilterByRawDataModel.h"
 
+#import <UIKit/UIKit.h>
+
 #import "MKMacroDefines.h"
 
+#import "MKFilterByBeaconController.h"
+#import "MKFilterByUIDController.h"
+#import "MKFilterByURLController.h"
+#import "MKFilterByTLMController.h"
+#import "MKFilterByBXPButtonController.h"
+#import "MKFilterByBXPTagController.h"
+#import "MKFilterByOtherController.h"
+
 #import "MKBVInterface.h"
+#import "MKBVInterface+MKBVConfig.h"
+
+#import "MKBVFilterByBeaconModel.h"
+#import "MKBVFilterByUIDModel.h"
+#import "MKBVFilterByURLModel.h"
+#import "MKBVFilterByTLMModel.h"
+#import "MKBVFilterByBXPButtonModel.h"
+#import "MKBVFilterByBXPTagModel.h"
+#import "MKBVFilterByOtherModel.h"
 
 @interface MKBVFilterByRawDataModel ()
 
@@ -21,6 +40,112 @@
 @end
 
 @implementation MKBVFilterByRawDataModel
+
+#pragma mark - MKFilterByRawDataProtocol
+
+- (NSString *)pageTitle {
+    return @"Filter by Raw Data";
+}
+
+- (NSArray<NSNumber *> *)supportedRawDataTypesForSection2 {
+    return @[@(mk_filterByRawDataType_BXPButton),
+             @(mk_filterByRawDataType_BXPTag),
+             @(mk_filterByRawDataType_Other)];
+}
+
+- (void)pushFilterControllerForRawType:(mk_filterByRawDataType)rawType
+                          navController:(UINavigationController *)nav {
+    switch (rawType) {
+        case mk_filterByRawDataType_iBeacon: {
+            MKFilterByBeaconController *vc = [[MKFilterByBeaconController alloc] init];
+            MKBVFilterByBeaconModel *model = [[MKBVFilterByBeaconModel alloc] init];
+            model.pageType = mk_filterByBeaconPageType_beacon;
+            model.pageTitle = @"iBeacon Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_EddystoneUID: {
+            MKFilterByUIDController *vc = [[MKFilterByUIDController alloc] init];
+            MKBVFilterByUIDModel *model = [[MKBVFilterByUIDModel alloc] init];
+            model.pageTitle = @"Eddystone-UID Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_EddystoneURL: {
+            MKFilterByURLController *vc = [[MKFilterByURLController alloc] init];
+            MKBVFilterByURLModel *model = [[MKBVFilterByURLModel alloc] init];
+            model.pageTitle = @"Eddystone-URL Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_EddystoneTLM: {
+            MKFilterByTLMController *vc = [[MKFilterByTLMController alloc] init];
+            MKBVFilterByTLMModel *model = [[MKBVFilterByTLMModel alloc] init];
+            model.pageTitle = @"Eddystone-TLM Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_BXPBeacon: {
+            MKFilterByBeaconController *vc = [[MKFilterByBeaconController alloc] init];
+            MKBVFilterByBeaconModel *model = [[MKBVFilterByBeaconModel alloc] init];
+            model.pageType = mk_filterByBeaconPageType_bxpBeacon;
+            model.pageTitle = @"BXP-iBeacon Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_BXPButton: {
+            MKFilterByBXPButtonController *vc = [[MKFilterByBXPButtonController alloc] init];
+            MKBVFilterByBXPButtonModel *model = [[MKBVFilterByBXPButtonModel alloc] init];
+            model.pageTitle = @"BXP-Button Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_BXPTag: {
+            MKFilterByBXPTagController *vc = [[MKFilterByBXPTagController alloc] init];
+            MKBVFilterByBXPTagModel *model = [[MKBVFilterByBXPTagModel alloc] init];
+            model.pageTitle = @"BXP-T&S";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_Other: {
+            MKFilterByOtherController *vc = [[MKFilterByOtherController alloc] init];
+            MKBVFilterByOtherModel *model = [[MKBVFilterByOtherModel alloc] init];
+            model.pageTitle = @"Other Type Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        default:
+            break;
+    }
+}
+
+- (void)configBXPDeviceInfoStatus:(BOOL)isOn
+                         sucBlock:(void (^)(void))sucBlock
+                      failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKBVInterface bv_configFilterByBXPDeviceInfoStatus:isOn sucBlock:sucBlock failedBlock:failedBlock];
+}
+
+- (void)configBXPAccStatus:(BOOL)isOn
+                  sucBlock:(void (^)(void))sucBlock
+               failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKBVInterface bv_configBXPAccFilterStatus:isOn sucBlock:sucBlock failedBlock:failedBlock];
+}
+
+- (void)configBXPTHStatus:(BOOL)isOn
+                 sucBlock:(void (^)(void))sucBlock
+              failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKBVInterface bv_configBXPTHFilterStatus:isOn sucBlock:sucBlock failedBlock:failedBlock];
+}
+
+#pragma mark - interface
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -36,7 +161,8 @@
     });
 }
 
-#pragma mark - interface
+#pragma mark - private method
+
 - (BOOL)readFilterByRawDataStatus {
     __block BOOL success = NO;
     [MKBVInterface bv_readFilterTypeStatusWithSucBlock:^(id  _Nonnull returnData) {
@@ -60,7 +186,6 @@
     return success;
 }
 
-#pragma mark - private method
 - (void)operationFailedBlockWithMsg:(NSString *)msg block:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{
         NSError *error = [[NSError alloc] initWithDomain:@"FilterByRawDataParams"
@@ -71,6 +196,7 @@
 }
 
 #pragma mark - getter
+
 - (dispatch_semaphore_t)semaphore {
     if (!_semaphore) {
         _semaphore = dispatch_semaphore_create(0);
