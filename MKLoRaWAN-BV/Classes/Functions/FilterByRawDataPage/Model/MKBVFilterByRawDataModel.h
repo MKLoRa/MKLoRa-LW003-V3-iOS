@@ -7,11 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "MKFilterByRawDataProtocol.h"
+#import "MKBVFilterByRawDataProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKBVFilterByRawDataModel : NSObject <MKFilterByRawDataProtocol>
+@interface MKBVFilterByRawDataModel : NSObject <MKBVFilterByRawDataProtocol>
 
 @property (nonatomic, assign)BOOL iBeacon;
 
