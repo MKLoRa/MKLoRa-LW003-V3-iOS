@@ -163,7 +163,7 @@ MKTextFieldCellDelegate>
 - (void)loadSubViews {
     self.defaultTitle = @"Periodic Scan & Immediately Report";
     [self setNavTitleFont:MKFont(15.f)];
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-BV", @"MKBVPeriodicImmediatelyController", @"bv_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-BV", @"MKBVPeriodicImmediatelyController", @"bv_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
