@@ -18,7 +18,7 @@ let package = Package(
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
         .package(url: "git@120.27.8.241:MokoTest/MKIoTDM_iOS.git", from: "0.1.9"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.19"),
-        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.51"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.54"),
     ],
     targets: [
         .target(
@@ -139,9 +139,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/FilterByRawDataPage/Controller"),
                 .headerSearchPath("Classes/Functions/FilterByRawDataPage/Model"),
                 .headerSearchPath("Classes/Functions/FilterByRawDataPage/Protocol"),
-                .headerSearchPath("Classes/Functions/FilterSettingPage/Controller"),
-                .headerSearchPath("Classes/Functions/FilterSettingPage/Model"),
-                .headerSearchPath("Classes/Functions/FilterSettingPage/View"),
             ],
             linkerSettings: [
                 .linkedFramework("UIKit"),

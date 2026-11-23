@@ -25,7 +25,8 @@
 #import "MKBVBleGatewaySettingsModel.h"
 
 #import "MKBVScanReportController.h"
-#import "MKBVFilterSettingController.h"
+#import "MKLoRaFilterSettingController.h"
+#import "MKBVFilterSettingModel.h"
 #import "MKBVPayloadContentController.h"
 
 @interface MKBVBleGatewayController ()<UITableViewDelegate,
@@ -117,7 +118,8 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Bluetooth Filter Settings
-        MKBVFilterSettingController *vc = [[MKBVFilterSettingController alloc] init];
+        MKLoRaFilterSettingController *vc = [[MKLoRaFilterSettingController alloc] init];
+        vc.protocol = [[MKBVFilterSettingModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

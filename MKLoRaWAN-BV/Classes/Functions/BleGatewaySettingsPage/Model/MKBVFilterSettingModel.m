@@ -13,6 +13,13 @@
 #import "MKBVInterface.h"
 #import "MKBVInterface+MKBVConfig.h"
 
+#import "MKFilterByMacController.h"
+#import "MKFilterByAdvNameController.h"
+#import "MKBVFilterByRawDataController.h"
+
+#import "MKBVFilterByMacModel.h"
+#import "MKBVFilterByAdvNameModel.h"
+
 @interface MKBVFilterSettingModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -210,6 +217,36 @@
         _readQueue = dispatch_queue_create("BluetoothFilterSettingsQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+#pragma mark - MKLoRaFilterSettingPageProtocol optional
+- (BOOL)filterSettingPageShowDuplicateDataFilter {
+    return YES;
+}
+
+- (NSArray<NSString *> *)dataFilterList {
+    return @[@"No",@"MAC",@"MAC+Data Type",@"MAC+Raw Data"];
+}
+
+- (void)filterSettingPagePushFilterByMacFromController:(UIViewController *)controller {
+    MKFilterByMacController *vc = [[MKFilterByMacController alloc] init];
+    MKBVFilterByMacModel *model = [[MKBVFilterByMacModel alloc] init];
+    model.pageTitle = @"Filter by MAC";
+    vc.protocol = model;
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)filterSettingPagePushFilterByAdvNameFromController:(UIViewController *)controller {
+    MKFilterByAdvNameController *vc = [[MKFilterByAdvNameController alloc] init];
+    MKBVFilterByAdvNameModel *model = [[MKBVFilterByAdvNameModel alloc] init];
+    model.pageTitle = @"Filter by ADV Name";
+    vc.protocol = model;
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)filterSettingPagePushFilterByRawDataFromController:(UIViewController *)controller {
+    MKBVFilterByRawDataController *vc = [[MKBVFilterByRawDataController alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
 }
 
 @end
