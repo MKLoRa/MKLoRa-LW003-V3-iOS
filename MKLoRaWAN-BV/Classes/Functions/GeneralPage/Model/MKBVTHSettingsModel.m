@@ -146,4 +146,9 @@
     return _readQueue;
 }
 
+#pragma mark - MKLoRaTHSettingsPageProtocol optional
+- (NSString *)thSettingsPageSampleRatePlaceholder {
+    return @"1~60";
+}
+
 @end

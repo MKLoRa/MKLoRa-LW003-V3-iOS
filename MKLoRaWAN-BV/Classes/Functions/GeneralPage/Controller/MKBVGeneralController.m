@@ -22,7 +22,8 @@
 #import "MKBVGeneralSettingsModel.h"
 
 #import "MKBVBleSettingsController.h"
-#import "MKBVTHSettingsController.h"
+#import "MKLoRaTHSettingsController.h"
+#import "MKBVTHSettingsModel.h"
 #import "MKBVOnOffSettingsController.h"
 
 @interface MKBVGeneralController ()<UITableViewDelegate,
@@ -99,7 +100,8 @@ mk_textSwitchCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //T&H Settings
-        MKBVTHSettingsController *vc = [[MKBVTHSettingsController alloc] init];
+        MKLoRaTHSettingsController *vc = [[MKLoRaTHSettingsController alloc] init];
+        vc.protocol = [[MKBVTHSettingsModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

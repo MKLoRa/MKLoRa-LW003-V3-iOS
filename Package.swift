@@ -18,7 +18,7 @@ let package = Package(
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
         .package(url: "git@120.27.8.241:MokoTest/MKIoTDM_iOS.git", from: "0.1.9"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.19"),
-        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.54"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.55"),
     ],
     targets: [
         .target(
@@ -121,8 +121,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/SelftestPage/Controller"),
                 .headerSearchPath("Classes/Functions/SelftestPage/Model"),
                 .headerSearchPath("Classes/Functions/SelftestPage/View"),
-                .headerSearchPath("Classes/Functions/THSettingsPage/Controller"),
-                .headerSearchPath("Classes/Functions/THSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/TLMContentPage/Controller"),
                 .headerSearchPath("Classes/Functions/TLMContentPage/Model"),
                 .headerSearchPath("Classes/Functions/TabBarPage/Controller"),
