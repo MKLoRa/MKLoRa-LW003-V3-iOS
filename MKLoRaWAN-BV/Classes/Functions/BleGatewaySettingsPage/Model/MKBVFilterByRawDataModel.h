@@ -7,11 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "MKBVFilterByRawDataProtocol.h"
+#import "MKFilterByRawDataProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKBVFilterByRawDataModel : NSObject <MKBVFilterByRawDataProtocol>
+@interface MKBVFilterByRawDataModel : NSObject <MKFilterByRawDataProtocol>
 
 @property (nonatomic, assign)BOOL iBeacon;
 
@@ -32,6 +32,12 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign)BOOL bxpButton;
 
 @property (nonatomic, assign)BOOL bxpTag;
+
+@property (nonatomic, assign)BOOL pir;
+
+@property (nonatomic, assign)BOOL tof;
+
+@property (nonatomic, assign)BOOL nanoBeacon;
 
 @property (nonatomic, assign)BOOL other;
 

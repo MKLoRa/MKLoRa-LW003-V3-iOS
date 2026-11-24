@@ -124,7 +124,7 @@
 
 - (BOOL)configScanTimePoint:(NSArray <MKBVScanTimePointModel *>*)pointList {
     __block BOOL success = NO;
-    [MKBVInterface bv_configTimingScanTimingReportScanTimePoint:pointList sucBlock:^{
+    [MKBVInterface bv_configTimingScanTimingReportScanTimePoint:(NSArray<mk_bv_scanTimePointProtocol> *)pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -158,7 +158,7 @@
 
 - (BOOL)configReportTimePoint:(NSArray <MKBVScanTimePointModel *>*)pointList {
     __block BOOL success = NO;
-    [MKBVInterface bv_configTimingScanTimingReportReportTimePoint:pointList sucBlock:^{
+    [MKBVInterface bv_configTimingScanTimingReportReportTimePoint:(NSArray<mk_bv_scanTimePointProtocol> *)pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

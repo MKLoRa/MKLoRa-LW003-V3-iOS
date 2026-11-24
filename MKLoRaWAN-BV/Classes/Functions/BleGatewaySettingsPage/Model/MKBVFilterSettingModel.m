@@ -15,10 +15,11 @@
 
 #import "MKFilterByMacController.h"
 #import "MKFilterByAdvNameController.h"
-#import "MKBVFilterByRawDataController.h"
+#import "MKFilterByRawDataController.h"
 
 #import "MKBVFilterByMacModel.h"
 #import "MKBVFilterByAdvNameModel.h"
+#import "MKBVFilterByRawDataModel.h"
 
 @interface MKBVFilterSettingModel ()
 
@@ -232,7 +233,7 @@
     MKFilterByMacController *vc = [[MKFilterByMacController alloc] init];
     MKBVFilterByMacModel *model = [[MKBVFilterByMacModel alloc] init];
     model.pageTitle = @"Filter by MAC";
-    vc.protocol = model;
+    vc.protocol = (id<MKFilterByMacProtocol>)model;
     [controller.navigationController pushViewController:vc animated:YES];
 }
 
@@ -240,12 +241,13 @@
     MKFilterByAdvNameController *vc = [[MKFilterByAdvNameController alloc] init];
     MKBVFilterByAdvNameModel *model = [[MKBVFilterByAdvNameModel alloc] init];
     model.pageTitle = @"Filter by ADV Name";
-    vc.protocol = model;
+    vc.protocol = (id<MKFilterByAdvNameProtocol>)model;
     [controller.navigationController pushViewController:vc animated:YES];
 }
 
 - (void)filterSettingPagePushFilterByRawDataFromController:(UIViewController *)controller {
-    MKBVFilterByRawDataController *vc = [[MKBVFilterByRawDataController alloc] init];
+    MKBVFilterByRawDataModel *model = [[MKBVFilterByRawDataModel alloc] init];
+    MKFilterByRawDataController *vc = [[MKFilterByRawDataController alloc] initWithProtocol:model];
     [controller.navigationController pushViewController:vc animated:YES];
 }
 

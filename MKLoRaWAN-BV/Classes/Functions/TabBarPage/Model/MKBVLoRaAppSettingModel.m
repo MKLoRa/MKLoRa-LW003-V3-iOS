@@ -13,6 +13,9 @@
 #import "MKBVInterface.h"
 #import "MKBVInterface+MKBVConfig.h"
 
+#import "MKBVMessageTypeController.h"
+#import "MKBVMulticaseGroupController.h"
+
 @interface MKBVLoRaAppSettingModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -114,6 +117,22 @@
     return success;
 }
  
+#pragma mark - MKLoRaApplicationPageProtocol
+
+- (void)pushToMessageTypePageFromController:(UIViewController *)controller {
+    MKBVMessageTypeController *vc = [[MKBVMessageTypeController alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
+- (BOOL)showMulticaseGroup {
+    return YES;
+}
+
+- (void)pushToMulticaseGroupPageFromController:(UIViewController *)controller {
+    MKBVMulticaseGroupController *vc = [[MKBVMulticaseGroupController alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
 #pragma mark - private method
 - (void)operationFailedBlockWithMsg:(NSString *)msg block:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{

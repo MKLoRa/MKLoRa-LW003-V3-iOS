@@ -22,7 +22,8 @@
 
 @interface MKBVOnOffSettingsController ()<UITableViewDelegate,
 UITableViewDataSource,
-mk_textSwitchCellDelegate>
+mk_textSwitchCellDelegate,
+MKTextButtonCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 

@@ -140,7 +140,7 @@
 
 - (BOOL)configOtherBlockOptions:(NSArray <MKBVOtherBlockOptionModel *>*)optionsList {
     __block BOOL success = NO;
-    [MKBVInterface bv_configOtherBlockOptions:optionsList sucBlock:^{
+    [MKBVInterface bv_configOtherBlockOptions:(NSArray<mk_bv_otherTypeBlockDataProtocol> *)optionsList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

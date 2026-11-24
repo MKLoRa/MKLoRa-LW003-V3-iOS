@@ -207,7 +207,7 @@ MKBVOtherTypeContentCellDelegate>
     for (NSInteger i = 0; i < self.section2List.count; i ++) {
         MKBVOtherTypeContentCellModel *cellModel = self.section2List[i];
         cellModel.blockIndex = i;
-        cellModel.msg = [NSString stringWithFormat:@"Data block %d",(long)(i + 1)];
+        cellModel.msg = [NSString stringWithFormat:@"Data block %ld",(long)(i + 1)];
     }
     
     [self.tableView mk_reloadSection:2 withRowAnimation:UITableViewRowAnimationNone];
@@ -348,7 +348,7 @@ MKBVOtherTypeContentCellDelegate>
         MKBVOtherTypeContentCellModel *cellModel = [[MKBVOtherTypeContentCellModel alloc] init];
         cellModel.blockNumber = 0;
         cellModel.blockIndex = i;
-        cellModel.msg = [NSString stringWithFormat:@"Data block %d",(long)(i + 1)];
+        cellModel.msg = [NSString stringWithFormat:@"Data block %ld",(long)(i + 1)];
         cellModel.dataType = model.dataType;
         cellModel.startIndex = [NSString stringWithFormat:@"%ld",(long)model.minIndex];
         cellModel.endIndex = [NSString stringWithFormat:@"%ld",(long)model.maxIndex];

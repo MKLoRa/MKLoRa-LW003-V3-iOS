@@ -27,7 +27,9 @@
 #import "MKBVScanReportController.h"
 #import "MKLoRaFilterSettingController.h"
 #import "MKBVFilterSettingModel.h"
-#import "MKBVPayloadContentController.h"
+#import "MKLoRaPayloadContentController.h"
+
+#import "MKBVPayloadContentModel.h"
 
 @interface MKBVBleGatewayController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -125,7 +127,8 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
         //Payload Content Selection
-        MKBVPayloadContentController *vc = [[MKBVPayloadContentController alloc] init];
+        MKLoRaPayloadContentController *vc = [[MKLoRaPayloadContentController alloc] init];
+        vc.protocol = [[MKBVPayloadContentModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

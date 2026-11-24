@@ -43,6 +43,8 @@
 
 #pragma mark - MKFilterByRawDataProtocol
 
+@synthesize pageTitle = _pageTitle;
+
 - (NSString *)pageTitle {
     return @"Filter by Raw Data";
 }
@@ -69,7 +71,7 @@
             MKFilterByUIDController *vc = [[MKFilterByUIDController alloc] init];
             MKBVFilterByUIDModel *model = [[MKBVFilterByUIDModel alloc] init];
             model.pageTitle = @"Eddystone-UID Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByUIDProtocol>)model;
             [nav pushViewController:vc animated:YES];
             break;
         }
@@ -77,7 +79,7 @@
             MKFilterByURLController *vc = [[MKFilterByURLController alloc] init];
             MKBVFilterByURLModel *model = [[MKBVFilterByURLModel alloc] init];
             model.pageTitle = @"Eddystone-URL Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByURLProtocol>)model;
             [nav pushViewController:vc animated:YES];
             break;
         }
@@ -85,7 +87,7 @@
             MKFilterByTLMController *vc = [[MKFilterByTLMController alloc] init];
             MKBVFilterByTLMModel *model = [[MKBVFilterByTLMModel alloc] init];
             model.pageTitle = @"Eddystone-TLM Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByTLMProtocol>)model;
             [nav pushViewController:vc animated:YES];
             break;
         }
@@ -102,7 +104,7 @@
             MKFilterByBXPButtonController *vc = [[MKFilterByBXPButtonController alloc] init];
             MKBVFilterByBXPButtonModel *model = [[MKBVFilterByBXPButtonModel alloc] init];
             model.pageTitle = @"BXP-Button Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByBXPButtonProtocol>)model;
             [nav pushViewController:vc animated:YES];
             break;
         }
@@ -110,7 +112,7 @@
             MKFilterByBXPTagController *vc = [[MKFilterByBXPTagController alloc] init];
             MKBVFilterByBXPTagModel *model = [[MKBVFilterByBXPTagModel alloc] init];
             model.pageTitle = @"BXP-T&S";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByBXPTagProtocol>)model;
             [nav pushViewController:vc animated:YES];
             break;
         }
@@ -118,7 +120,7 @@
             MKFilterByOtherController *vc = [[MKFilterByOtherController alloc] init];
             MKBVFilterByOtherModel *model = [[MKBVFilterByOtherModel alloc] init];
             model.pageTitle = @"Other Type Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByOtherProtocol>)model;
             [nav pushViewController:vc animated:YES];
             break;
         }

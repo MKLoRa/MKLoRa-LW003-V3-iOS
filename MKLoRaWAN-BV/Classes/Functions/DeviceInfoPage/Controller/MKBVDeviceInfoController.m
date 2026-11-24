@@ -25,9 +25,12 @@
 
 #import "MKBVDeviceInfoModel.h"
 
-#import "MKBVUpdateController.h"
+#import "MKLoRaUpdateController.h"
+#import "MKLoRaDebuggerController.h"
 #import "MKBVSelftestController.h"
-#import "MKBVDebuggerController.h"
+
+#import "MKBVUpdateModel.h"
+#import "MKBVDebuggerModel.h"
 
 @interface MKBVDeviceInfoController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -108,8 +111,10 @@ MKBVTextButtonCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 6 && indexPath.row == 0) {
         //Debugger Mode
-        MKBVDebuggerController *vc = [[MKBVDebuggerController alloc] init];
-        vc.macAddress = self.dataModel.macAddress;
+        MKLoRaDebuggerController *vc = [[MKLoRaDebuggerController alloc] init];
+        MKBVDebuggerModel *model = [[MKBVDebuggerModel alloc] init];
+        model.macAddress = self.dataModel.macAddress;
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -196,7 +201,8 @@ MKBVTextButtonCellDelegate>
 - (void)bv_textButtonCell_buttonAction:(NSInteger)index {
     if (index == 0) {
         //DFU
-        MKBVUpdateController *vc = [[MKBVUpdateController alloc] init];
+        MKLoRaUpdateController *vc = [[MKLoRaUpdateController alloc] init];
+        vc.protocol = [[MKBVUpdateModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
