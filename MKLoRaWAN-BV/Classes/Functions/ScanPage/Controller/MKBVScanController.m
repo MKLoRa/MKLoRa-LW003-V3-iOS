@@ -23,7 +23,7 @@
 #import "MKCustomUIAdopter.h"
 #import "MKAlertView.h"
 
-#import "MKBVDatabaseManager.h"
+#import "MKLoRaSyncDatabaseManager.h"
 
 #import "MKBVSDK.h"
 
@@ -426,8 +426,8 @@ MKBVTabBarControllerDelegate>
     //读取设备存储的扫描信息页面，显示的设备总共存储了多少条的扫描数据
     [[NSUserDefaults standardUserDefaults] setObject:@"" forKey:@"bv_recordDataTotalSumKey"];
     
-    [MKBVDatabaseManager clearDataTable];
-    [MKBVDatabaseManager initDataBase];
+    [MKLoRaSyncDatabaseManager clearDataTableWithDatabaseName:@"LoRaWANBVDB" tableName:@"LoRaWANBVTable"];
+    [MKLoRaSyncDatabaseManager initDataBaseWithDatabaseName:@"LoRaWANBVDB" tableName:@"LoRaWANBVTable"];
 }
 
 - (void)pushTabBarPage {
