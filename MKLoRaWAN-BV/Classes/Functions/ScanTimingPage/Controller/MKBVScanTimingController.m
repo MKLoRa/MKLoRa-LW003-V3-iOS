@@ -24,11 +24,11 @@
 #import "MKBVScanTimingModel.h"
 
 #import "MKLoRaReportTimePointCell.h"
-#import "MKBVTimingModeAddCell.h"
+#import "MKLoRaTimingModeAddCell.h"
 
 @interface MKBVScanTimingController ()<UITableViewDelegate,
 UITableViewDataSource,
-MKBVTimingModeAddCellDelegate,
+MKLoRaTimingModeAddCellDelegate,
 MKLoRaReportTimePointCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
@@ -95,7 +95,7 @@ MKLoRaReportTimePointCellDelegate>
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
-        MKBVTimingModeAddCell *cell = [MKBVTimingModeAddCell initCellWithTableView:tableView];
+        MKLoRaTimingModeAddCell *cell = [MKLoRaTimingModeAddCell initCellWithTableView:tableView];
         cell.dataModel = self.section0List[indexPath.row];
         cell.delegate = self;
         return cell;
@@ -107,7 +107,7 @@ MKLoRaReportTimePointCellDelegate>
     return cell;
 }
 
-#pragma mark - MKBVTimingModeAddCellDelegate
+#pragma mark - MKLoRaTimingModeAddCellDelegate
 - (void)bv_addButtonPressed:(NSInteger)index {
     if (index != 0) {
         return;
@@ -285,7 +285,7 @@ MKLoRaReportTimePointCellDelegate>
 }
 
 - (void)loadSection0Datas {
-    MKBVTimingModeAddCellModel * cellModel = [[MKBVTimingModeAddCellModel alloc] init];
+    MKLoRaTimingModeAddCellModel * cellModel = [[MKLoRaTimingModeAddCellModel alloc] init];
     cellModel.index = 0;
     cellModel.msg = @"Report Time Point";
     [self.section0List addObject:cellModel];

@@ -27,12 +27,12 @@
 #import "MKBVTimingImmediatelyModel.h"
 
 #import "MKLoRaReportTimePointCell.h"
-#import "MKBVTimingModeAddCell.h"
+#import "MKLoRaTimingModeAddCell.h"
 
 @interface MKBVTimingImmediatelyController ()<UITableViewDelegate,
 UITableViewDataSource,
 MKTextFieldCellDelegate,
-MKBVTimingModeAddCellDelegate,
+MKLoRaTimingModeAddCellDelegate,
 MKLoRaReportTimePointCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
@@ -123,7 +123,7 @@ MKLoRaReportTimePointCellDelegate>
     }
     
     if (indexPath.section == 1) {
-        MKBVTimingModeAddCell *cell = [MKBVTimingModeAddCell initCellWithTableView:tableView];
+        MKLoRaTimingModeAddCell *cell = [MKLoRaTimingModeAddCell initCellWithTableView:tableView];
         cell.dataModel = self.section1List[indexPath.row];
         cell.delegate = self;
         return cell;
@@ -149,7 +149,7 @@ MKLoRaReportTimePointCellDelegate>
     }
 }
 
-#pragma mark - MKBVTimingModeAddCellDelegate
+#pragma mark - MKLoRaTimingModeAddCellDelegate
 - (void)bv_addButtonPressed:(NSInteger)index {
     if (index != 0) {
         return;
@@ -337,7 +337,7 @@ MKLoRaReportTimePointCellDelegate>
 }
 
 - (void)loadSection1Datas {
-    MKBVTimingModeAddCellModel * cellModel = [[MKBVTimingModeAddCellModel alloc] init];
+    MKLoRaTimingModeAddCellModel * cellModel = [[MKLoRaTimingModeAddCellModel alloc] init];
     cellModel.index = 0;
     cellModel.msg = @"Bluetooth Scan Time Point";
     [self.section1List addObject:cellModel];
