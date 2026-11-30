@@ -21,7 +21,7 @@
 
 #import "MKBVConnectModel.h"
 
-#import "MKBVTextButtonCell.h"
+#import "MKLoRaTextButtonCell.h"
 
 #import "MKBVDeviceInfoModel.h"
 
@@ -34,7 +34,7 @@
 
 @interface MKBVDeviceInfoController ()<UITableViewDelegate,
 UITableViewDataSource,
-MKBVTextButtonCellDelegate>
+MKLoRaTextButtonCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
@@ -160,7 +160,7 @@ MKBVTextButtonCellDelegate>
         return cell;
     }
     if (indexPath.section == 1) {
-        MKBVTextButtonCell *cell = [MKBVTextButtonCell initCellWithTableView:tableView];
+        MKLoRaTextButtonCell *cell = [MKLoRaTextButtonCell initCellWithTableView:tableView];
         cell.dataModel = self.section1List[indexPath.row];
         cell.delegate = self;
         return cell;
@@ -195,10 +195,10 @@ MKBVTextButtonCellDelegate>
     return cell;
 }
 
-#pragma mark - MKBVTextButtonCellDelegate
+#pragma mark - MKLoRaTextButtonCellDelegate
 /// 用户点击了右侧按钮
 /// @param index cell所在序列号
-- (void)bv_textButtonCell_buttonAction:(NSInteger)index {
+- (void)mk_lora_textButtonCell_buttonAction:(NSInteger)index {
     if (index == 0) {
         //DFU
         MKLoRaUpdateController *vc = [[MKLoRaUpdateController alloc] init];
@@ -240,7 +240,7 @@ MKBVTextButtonCellDelegate>
         softwareModel.rightMsg = self.dataModel.software;
     }
     if (ValidStr(self.dataModel.firmware)) {
-        MKBVTextButtonCellModel *firmwareModel = self.section1List[0];
+        MKLoRaTextButtonCellModel *firmwareModel = self.section1List[0];
         firmwareModel.rightMsg = self.dataModel.firmware;
     }
     if (ValidStr(self.dataModel.hardware)) {
@@ -311,7 +311,7 @@ MKBVTextButtonCellDelegate>
 }
 
 - (void)loadSection1Datas {
-    MKBVTextButtonCellModel *cellModel = [[MKBVTextButtonCellModel alloc] init];
+    MKLoRaTextButtonCellModel *cellModel = [[MKLoRaTextButtonCellModel alloc] init];
     cellModel.index = 0;
     cellModel.leftMsg = @"Firmware Version";
     cellModel.rightButtonTitle = @"DFU";

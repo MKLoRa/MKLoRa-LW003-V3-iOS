@@ -20,7 +20,7 @@
 
 #import "MKBVInterface+MKBVConfig.h"
 
-#import "MKBVTextButtonCell.h"
+#import "MKLoRaTextButtonCell.h"
 
 #import "MKBVSelftestModel.h"
 
@@ -29,7 +29,7 @@
 
 @interface MKBVSelftestController ()<UITableViewDelegate,
 UITableViewDataSource,
-MKBVTextButtonCellDelegate>
+MKLoRaTextButtonCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
@@ -98,16 +98,16 @@ MKBVTextButtonCellDelegate>
         cell.dataModel = self.section1List[indexPath.row];
         return cell;
     }
-    MKBVTextButtonCell *cell = [MKBVTextButtonCell initCellWithTableView:tableView];
+    MKLoRaTextButtonCell *cell = [MKLoRaTextButtonCell initCellWithTableView:tableView];
     cell.dataModel = self.section2List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
 
-#pragma mark - MKBVTextButtonCellDelegate
+#pragma mark - MKLoRaTextButtonCellDelegate
 /// 用户点击了右侧按钮
 /// @param index cell所在序列号
-- (void)bv_textButtonCell_buttonAction:(NSInteger)index {
+- (void)mk_lora_textButtonCell_buttonAction:(NSInteger)index {
     if (index == 0) {
         //Working Time Reset
         [self workingTimeReset];
@@ -193,7 +193,7 @@ MKBVTextButtonCellDelegate>
 }
 
 - (void)loadSection2Datas {
-    MKBVTextButtonCellModel *cellModel = [[MKBVTextButtonCellModel alloc] init];
+    MKLoRaTextButtonCellModel *cellModel = [[MKLoRaTextButtonCellModel alloc] init];
     cellModel.index = 0;
     cellModel.leftMsg = @"Working Time Reset";
     cellModel.rightButtonTitle = @"Reset";
