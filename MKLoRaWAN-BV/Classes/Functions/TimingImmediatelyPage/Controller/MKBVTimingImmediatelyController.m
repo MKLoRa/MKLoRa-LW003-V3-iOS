@@ -26,14 +26,14 @@
 
 #import "MKBVTimingImmediatelyModel.h"
 
-#import "MKBVReportTimePointCell.h"
+#import "MKLoRaReportTimePointCell.h"
 #import "MKBVTimingModeAddCell.h"
 
 @interface MKBVTimingImmediatelyController ()<UITableViewDelegate,
 UITableViewDataSource,
 MKTextFieldCellDelegate,
 MKBVTimingModeAddCellDelegate,
-MKBVReportTimePointCellDelegate>
+MKLoRaReportTimePointCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
@@ -128,7 +128,7 @@ MKBVReportTimePointCellDelegate>
         cell.delegate = self;
         return cell;
     }
-    MKBVReportTimePointCell *cell = [MKBVReportTimePointCell initCellWithTableView:tableView];
+    MKLoRaReportTimePointCell *cell = [MKLoRaReportTimePointCell initCellWithTableView:tableView];
     cell.dataModel = self.section2List[indexPath.row];
     cell.delegate = self;
     [cell resetFlagForFrame];
@@ -159,7 +159,7 @@ MKBVReportTimePointCellDelegate>
         [self.view showCentralToast:@"You can set up to 48 time points!"];
         return;
     }
-    MKBVReportTimePointCellModel *cellModel = [[MKBVReportTimePointCellModel alloc] init];
+    MKLoRaReportTimePointCellModel *cellModel = [[MKLoRaReportTimePointCellModel alloc] init];
     cellModel.type = 0;
     cellModel.index = self.section2List.count;
     cellModel.msg = [NSString stringWithFormat:@"Time Point %ld",(long)(self.section2List.count + 1)];
@@ -170,7 +170,7 @@ MKBVReportTimePointCellDelegate>
     [self.tableView mk_reloadSection:2 withRowAnimation:UITableViewRowAnimationNone];
 }
 
-#pragma mark - MKBVReportTimePointCellDelegate
+#pragma mark - MKLoRaReportTimePointCellDelegate
 
 - (void)bv_cellDeleteButtonPressed:(NSInteger)type index:(NSInteger)index {
     if (type != 0) {
@@ -182,7 +182,7 @@ MKBVReportTimePointCellDelegate>
     [self.section2List removeObjectAtIndex:index];
     
     for (NSInteger i = 0; i < self.section2List.count; i ++) {
-        MKBVReportTimePointCellModel *cellModel = self.section2List[i];
+        MKLoRaReportTimePointCellModel *cellModel = self.section2List[i];
         cellModel.index = i;
         cellModel.msg = [NSString stringWithFormat:@"Time Point %ld",(long)(i + 1)];
     }
@@ -241,7 +241,7 @@ MKBVReportTimePointCellDelegate>
 - (void)saveDataToDevice {
     NSMutableArray *tempList = [NSMutableArray array];
     for (NSInteger i = 0; i < self.section2List.count; i ++) {
-        MKBVReportTimePointCellModel *cellModel = self.section2List[i];
+        MKLoRaReportTimePointCellModel *cellModel = self.section2List[i];
         MKBVScanTimePointModel *pointModel = [[MKBVScanTimePointModel alloc] init];
         pointModel.hour = cellModel.hourIndex;
         pointModel.minuteGear = cellModel.timeSpaceIndex;
@@ -271,8 +271,8 @@ MKBVReportTimePointCellDelegate>
     NSArray *arrCells = [self.tableView visibleCells];
     for (int i = 0; i < [arrCells count]; i++) {
         UITableViewCell *cell = arrCells[i];
-        if ([cell isKindOfClass:MKBVReportTimePointCell.class]) {
-            MKBVReportTimePointCell *tempCell = (MKBVReportTimePointCell *)cell;
+        if ([cell isKindOfClass:MKLoRaReportTimePointCell.class]) {
+            MKLoRaReportTimePointCell *tempCell = (MKLoRaReportTimePointCell *)cell;
             if ([tempCell canReset]) {
                 [tempCell resetCellFrame];
                 canSelected = NO;
@@ -283,7 +283,7 @@ MKBVReportTimePointCellDelegate>
 }
 
 - (void)showTimePointHourPickView:(NSInteger)index {
-    MKBVReportTimePointCellModel *cellModel = self.section2List[index];
+    MKLoRaReportTimePointCellModel *cellModel = self.section2List[index];
     
     MKPickerView *pickView = [[MKPickerView alloc] init];
     NSArray *dataList = @[@"00",@"01",@"02",@"03",
@@ -299,7 +299,7 @@ MKBVReportTimePointCellDelegate>
 }
 
 - (void)showTimePointTimeSpacePickView:(NSInteger)index {
-    MKBVReportTimePointCellModel *cellModel = self.section2List[index];
+    MKLoRaReportTimePointCellModel *cellModel = self.section2List[index];
     
     MKPickerView *pickView = [[MKPickerView alloc] init];
     NSArray *dataList = @[@"00",@"10",@"20",@"30",@"40",@"50"];
@@ -346,7 +346,7 @@ MKBVReportTimePointCellDelegate>
 - (void)loadSection2Datas {
     for (NSInteger i = 0; i < self.dataModel.pointList.count; i ++) {
         MKBVScanTimePointModel *tempModel = self.dataModel.pointList[i];
-        MKBVReportTimePointCellModel *cellModel = [[MKBVReportTimePointCellModel alloc] init];
+        MKLoRaReportTimePointCellModel *cellModel = [[MKLoRaReportTimePointCellModel alloc] init];
         cellModel.type = 0;
         cellModel.index = i;
         cellModel.msg = [NSString stringWithFormat:@"Time Point %ld",(long)(i + 1)];
