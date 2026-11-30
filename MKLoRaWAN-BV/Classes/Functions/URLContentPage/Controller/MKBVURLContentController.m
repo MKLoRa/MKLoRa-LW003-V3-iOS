@@ -19,7 +19,7 @@
 #import "MKTextSwitchCell.h"
 #import "MKTableSectionLineHeader.h"
 
-#import "MKFilterEditSectionHeaderView.h"
+#import "MKBVFilterEditSectionHeaderView.h"
 
 #import "MKBVURLContentModel.h"
 
